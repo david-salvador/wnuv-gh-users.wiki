@@ -20,12 +20,31 @@ A web application in Angular 5.2 that consumes Github API
 ![Overview Diagram](https://raw.githubusercontent.com/david-salvador/wnuv-gh-users/master/src/assets/documentation/overview01.png)
 
 ## HomePage
+This Container element includes a 
+1. search bar to let the user search by username (login name)
+1. list of users along with their avatar and their username on the same page
+
+When a list item is clicked, the application navigates to a new page that displays a simple list with all the user 
+ details.
+
+### Component userSearchBar
+
+`
+Observable.fromEvent(this.textInputElement.nativeElement, 'keyup')
+          .pipe(
+            map((e:any) => e.target.value),                
+            filter((text:string) => text.length > 2),
+            debounceTime(200),                
+            tap((text:string)=> this.search_text_query.next(text))
+          ).subscribe()
+}
+`
 
 ## UserDetailsPage
 
 ## HomePageService
 
-### Component userSearchBar
+
 
 
 ## UserDetailsPageService
