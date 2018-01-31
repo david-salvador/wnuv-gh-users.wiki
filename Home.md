@@ -28,6 +28,7 @@ When a list item is clicked, the application navigates to a new page that displa
  details.
 
 ### Component userSearchBar
+In order to allow to search while typing on the userSearchBar, keyup events are channeled through streams to declare behaviours that do not overload nor generate failed searches.
 
 `
 
@@ -41,8 +42,16 @@ When a list item is clicked, the application navigates to a new page that displa
     ).subscribe()
 
 `
+The resulting Observable (rxjs stream) is mapped to a stream of text values of the input text field, of which only values with more than 2 characters are considered values worthy of consideration, and thus the filter operator is piped in.
+
+Only when the user has remained 200ms without modifying the input field, to provide a sense of interactive responsiveness, we allow new values to go through. This is also to avoid converting into actual server requests values which are not intended to be actual requests.
+
+Only the remaning stream values are side-effected into web api requests, delegated into the HomePageService to remove logic from visual container elements. (See HomePageService below)
+
 
 ## UserDetailsPage
+
+
 
 ## HomePageService
 
