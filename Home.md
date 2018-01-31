@@ -30,14 +30,14 @@ When a list item is clicked, the application navigates to a new page that displa
 ### Component userSearchBar
 
 `
-Observable.fromEvent(this.textInputElement.nativeElement, 'keyup')
-          .pipe(
-            map((e:any) => e.target.value),                
-            filter((text:string) => text.length > 2),
-            debounceTime(200),                
-            tap((text:string)=> this.search_text_query.next(text))
-          ).subscribe()
-}
+    Observable.fromEvent(this.textInputElement.nativeElement, 'keyup')
+    .pipe(
+        map((e:any) => e.target.value),
+        filter((text:string) => text.length > 2),
+        debounceTime(200),
+        tap((text:string)=> this.search_text_query.next(text))
+    ).subscribe()
+
 `
 
 ## UserDetailsPage
