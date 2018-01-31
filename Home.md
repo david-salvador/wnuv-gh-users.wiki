@@ -17,6 +17,22 @@ A web application in Angular 5.2 that consumes Github API
 1. All pages' URL is reusable - meaning it can be copied and pasted on different browser and still shows the same result
 
 # Technical Design
+![Overview Diagram](https://raw.githubusercontent.com/david-salvador/wnuv-gh-users/master/src/assets/documentation/overview01.png)
+
+## HomePage
+
+## UserDetailsPage
+
+## HomePageService
+
+### Component userSearchBar
+
+
+## UserDetailsPageService
+
+## GithubService
+
+
 
 
 
