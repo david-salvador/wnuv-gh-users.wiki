@@ -50,18 +50,23 @@ Only the remaning stream values are side-effected into web api requests, delegat
 
 
 ## UserDetailsPage
+The aim of this page container element is to:
 
+1. display a list of profile details for the user clicked back in HomePage
+1. display a list of the user's public repositories and the number of followers for each repository
+1. allow deep linking to the user profile by referencing the url (reusable URL)
 
+This page container element does not delegate logic to the injected service UserDetailsPageService, with the aim of allowing code reuse with other apps.
 
 ## HomePageService
-
-
-
+Isolates the HomePage Container component from reusable logic and interaction with other services, in particular in this project with the GithubService.
 
 ## UserDetailsPageService
+Isolates the UserDetailsPage Container component from reusable logic and interaction with other services, in particular in this project with the GithubService.
 
 ## GithubService
-
+Encapsulates web interaction with the Github public API.
+For development purposes it includes a boolean flag to use mocked data and relieve the abuse constraints set by Github without having to use the credentials between developers.
 
 
 
