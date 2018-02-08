@@ -2,6 +2,8 @@
 
 A web application in Angular 5.2 that consumes Github API
 
+Running demo at: [www.ecix.es/labs/01_ng5_lab_github_user_search_01](http://www.ecix.es/labs/01_ng5_lab_github_user_search_01)
+
 # Requirements:
 1. There must be a search bar to let the user search by username (login name)
 1. After the search is completed, the application displays the list of users along with their avatar and their username on the same page
